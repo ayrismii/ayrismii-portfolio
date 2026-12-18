@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Irish Mae Sigongan | BSIT Student & Musician</title>
+<meta name="description" content="Portfolio of Irish Mae L. Sigongan, a fourth-year BSIT student at Northern Bukidnon State College and a musician.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><ellipse cx='32' cy='26' rx='18' ry='22' fill='%23d4001a'/><path d='M32 48 L28 56 L36 56 Z' fill='%23d4001a'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Creepster&family=Inter:wght@300;400;600&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070707;
+  --bg2:#0f0f10;
+  --card:#141415;
+  --red:#d4001a;
+  --red-glow:#ff2a3d;
+  --text:#f2ede4;
+  --muted:#a39f97;
+  --line:#2a1114;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inter',system-ui,sans-serif;
+  line-height:1.7;
+  overflow-x:hidden;
+}
+body::before{ /* subtle vignette */
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse at 50% 0%,rgba(212,0,26,.12),transparent 60%),
+             radial-gradient(ellipse at 50% 100%,rgba(0,0,0,.8),transparent 70%);
+}
+a{color:inherit;text-decoration:none}
+section,header,footer,nav{position:relative;z-index:1}
+.container{width:min(1100px,92%);margin:auto}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  background:rgba(7,7,7,.85);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font-family:'Creepster',cursive;font-size:1.7rem;color:var(--red);letter-spacing:2px}
+.links{display:flex;gap:28px;list-style:none}
+.links a{font-size:.9rem;text-transform:uppercase;letter-spacing:2px;color:var(--muted);transition:.25s}
+.links a:hover{color:var(--red-glow);text-shadow:0 0 12px var(--red)}
+.burger{display:none;background:none;border:0;color:var(--text);font-size:1.7rem;cursor:pointer}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:80px;text-align:center;overflow:hidden}
+.hero h1{
+  font-family:'Creepster',cursive;font-weight:400;
+  font-size:clamp(2.8rem,9vw,6.5rem);line-height:1.05;letter-spacing:3px;
+  color:var(--text);
+  text-shadow:0 0 25px rgba(212,0,26,.6);
+}
+.hero h1 span{color:var(--red);animation:flicker 5s infinite}
+.tagline{font-family:'Special Elite',monospace;color:var(--red-glow);font-size:clamp(1rem,2.5vw,1.4rem);margin:14px 0 20px}
+.hero p.lead{max-width:620px;margin:0 auto 32px;color:var(--muted)}
+.btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn{
+  padding:13px 30px;border:2px solid var(--red);border-radius:50px;
+  text-transform:uppercase;letter-spacing:2px;font-size:.82rem;font-weight:600;
+  transition:.3s;cursor:pointer;background:transparent;color:var(--text);font-family:inherit;
+}
+.btn.fill{background:var(--red)}
+.btn:hover{background:var(--red-glow);border-color:var(--red-glow);box-shadow:0 0 25px var(--red);transform:translateY(-3px)}
+
+/* balloons */
+.balloon{position:absolute;bottom:-200px;opacity:.85;animation:rise linear infinite;z-index:0}
+.balloon svg{width:100%;height:auto;display:block}
+@keyframes rise{
+  0%{transform:translateY(0) translateX(0) rotate(-3deg)}
+  50%{transform:translateY(-60vh) translateX(25px) rotate(3deg)}
+  100%{transform:translateY(-130vh) translateX(-15px) rotate(-3deg)}
+}
+@keyframes flicker{
+  0%,18%,22%,25%,53%,57%,100%{opacity:1;text-shadow:0 0 25px rgba(255,42,61,.8)}
+  20%,24%,55%{opacity:.4;text-shadow:none}
+}
+.hero .container{position:relative;z-index:2}
+
+/* SECTIONS */
+section.block{padding:100px 0}
+.alt{background:var(--bg2)}
+.title{
+  font-family:'Creepster',cursive;font-weight:400;
+  font-size:clamp(2rem,5vw,3.2rem);letter-spacing:2px;text-align:center;margin-bottom:12px;
+}
+.title span{color:var(--red)}
+.sub{text-align:center;color:var(--muted);margin-bottom:56px;font-family:'Special Elite',monospace}
+.divider{width:70px;height:3px;background:var(--red);margin:0 auto 18px;box-shadow:0 0 12px var(--red)}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.avatar{
+  aspect-ratio:1;max-width:340px;margin:auto;border-radius:50%;
+  border:3px solid var(--red);box-shadow:0 0 40px rgba(212,0,26,.5);
+  display:grid;place-items:center;background:radial-gradient(circle,#1a0508,#0a0a0a);
+  overflow:hidden;font-size:6rem;
+}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.about-text p{margin-bottom:16px;color:#d6d1c8}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.fact{border-left:3px solid var(--red);padding:6px 14px;background:var(--card)}
+.fact b{display:block;color:var(--red-glow);font-size:.75rem;letter-spacing:2px;text-transform:uppercase}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px;
+  transition:.3s;position:relative;overflow:hidden;
+}
+.card::before{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:.4s}
+.card:hover{transform:translateY(-8px);border-color:var(--red);box-shadow:0 12px 35px rgba(212,0,26,.25)}
+.card:hover::before{transform:scaleX(1)}
+.card h3{font-family:'Special Elite',monospace;font-size:1.15rem;margin-bottom:6px;color:var(--text)}
+.card .meta{color:var(--red-glow);font-size:.82rem;letter-spacing:1px;margin-bottom:10px;text-transform:uppercase}
+.card p{color:var(--muted);font-size:.95rem}
+.icon{font-size:2rem;margin-bottom:10px}
+
+/* education timeline */
+.edu{max-width:760px;margin:auto;border-left:3px solid var(--red);padding-left:30px;position:relative}
+.edu .item{margin-bottom:10px;position:relative}
+.edu .item::before{content:"";position:absolute;left:-40px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--red);box-shadow:0 0 14px var(--red)}
+.edu h3{font-family:'Special Elite',monospace;font-size:1.25rem}
+.edu .meta{color:var(--red-glow);margin:4px 0 10px}
+
+/* tags */
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tag{font-size:.75rem;padding:4px 12px;border:1px solid var(--red);border-radius:20px;color:var(--text)}
+
+/* certificates */
+.cert{padding:0}
+.cert .thumb{display:block;aspect-ratio:1.414;overflow:hidden;border-bottom:1px solid var(--line);background:#fff}
+.cert .thumb img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.cert:hover .thumb img{transform:scale(1.05)}
+.cert .body{padding:22px 24px 26px}
+.cert .org{color:var(--muted);font-size:.82rem;margin-bottom:10px}
+.cert a.view{display:inline-block;margin-top:14px;color:var(--red-glow);font-weight:600;font-size:.9rem}
+.cert a.view:hover{text-shadow:0 0 10px var(--red)}
+
+/* contact */
+.contact-wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:40px}
+.contact-list a{
+  display:flex;gap:14px;align-items:center;padding:16px 20px;margin-bottom:14px;
+  background:var(--card);border:1px solid var(--line);border-radius:10px;transition:.3s;
+}
+.contact-list a:hover{border-color:var(--red);transform:translateX(8px);box-shadow:0 0 20px rgba(212,0,26,.3)}
+.contact-list span.i{font-size:1.5rem}
+.contact-list small{display:block;color:var(--muted)}
+form input,form textarea{
+  width:100%;padding:14px 16px;margin-bottom:14px;background:var(--card);
+  border:1px solid var(--line);border-radius:8px;color:var(--text);font-family:inherit;font-size:.95rem;
+}
+form input:focus,form textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 12px rgba(212,0,26,.4)}
+form textarea{min-height:140px;resize:vertical}
+
+footer{text-align:center;padding:34px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+footer b{color:var(--red)}
+
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(40px);transition:.8s}
+.reveal.show{opacity:1;transform:none}
+
+/* RESPONSIVE */
+@media(max-width:800px){
+  .burger{display:block}
+  .links{
+    position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;
+    background:#0a0a0a;border-bottom:1px solid var(--line);
+    max-height:0;overflow:hidden;transition:.35s;
+  }
+  .links.open{max-height:340px}
+  .links li{text-align:center;padding:16px 0;border-top:1px solid var(--line)}
+  .about-grid,.contact-wrap{grid-template-columns:1fr}
+  section.block{padding:70px 0}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <a href="#home" class="logo">Irish Mae</a>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+    <ul class="links" id="links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certificates">Certificates</a></li>
+      <li><a href="#organizations">Organizations</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="home">
+  <div id="balloons"></div>
+  <div class="container">
+    <h1>Irish Mae<br><span>Sigongan</span></h1>
+    <p class="tagline">BSIT Student &bull; Musician &bull; Always Learning</p>
+    <p class="lead">Fourth-year Information Technology student at Northern Bukidnon State College, turning rhythm and curiosity into something that works.</p>
+    <div class="btns">
+      <a href="#projects" class="btn fill">View My Work</a>
+      <a href="#contact" class="btn">Get In Touch</a>
+    </div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section class="block alt" id="about">
+  <div class="container">
+    <div class="divider"></div>
+    <h2 class="title">About <span>Me</span></h2>
+    <p class="sub">// a little story</p>
+    <div class="about-grid reveal">
+      <div class="avatar">
+        <img src="photo.jpg" alt="Irish Mae L. Sigongan">
+      </div>
+      <div class="about-text">
+        <p>Hi, I'm <b>Irish Mae L. Sigongan</b>, a graduating Bachelor of Science in Information Technology student and a musician at heart.</p>
+        <p>IT has not always been the easy road for me, but I kept showing up, kept learning, and I'm now in my final year. That persistence is something I'm proud of, and it is exactly what I bring to every project and every performance.</p>
+        <p>Music taught me discipline, teamwork, and how to stay calm on stage. IT is teaching me how to build and solve problems. I'm excited to combine both.</p>
+        <div class="facts">
+          <div class="fact"><b>Course</b>BS Information Technology</div>
+          <div class="fact"><b>Year</b>4th Year (Graduating)</div>
+          <div class="fact"><b>School</b>NBSC</div>
+          <div class="fact"><b>Passion</b>Music</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="block" id="education">
+  <div class="container">
+    <div class="divider"></div>
+    <h2 class="title">My <span>Education</span></h2>
+    <p class="sub">// where I'm learning</p>
+    <div class="edu reveal">
+      <div class="item">
+        <h3>Bachelor of Science in Information Technology</h3>
+        <p class="meta">Northern Bukidnon State College &bull; 2023 – Present</p>
+        <p style="color:var(--muted)">Currently a fourth-year student, studying the foundations of IT including programming, web development, databases, and systems.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="block alt" id="skills">
+  <div class="container">
+    <div class="divider"></div>
+    <h2 class="title">Skills &amp; <span>Strengths</span></h2>
+    <p class="sub">// what I bring to the stage</p>
+    <div class="grid reveal">
+      <div class="card">
+        <div class="icon">🎵</div>
+        <h3>Music</h3>
+        <p>Musician with experience performing with school groups and organizations.</p>
+        <div class="tags"><span class="tag">Singing</span><span class="tag">Live Performance</span><span class="tag">Music</span></div>
+      </div>
+      <div class="card">
+        <div class="icon">🤝</div>
+        <h3>Teamwork</h3>
+        <p>Used to rehearsing, performing, and organizing events with groups of people.</p>
+        <div class="tags"><span class="tag">Collaboration</span><span class="tag">Communication</span><span class="tag">Discipline</span></div>
+      </div>
+      <div class="card">
+        <div class="icon">💻</div>
+        <h3>Information Technology</h3>
+        <p>Building my foundation through my BSIT coursework and growing every semester.</p>
+        <div class="tags"><span class="tag">IT Fundamentals</span><span class="tag">Web Development</span><span class="tag">Network Security Basics</span><span class="tag">AI &amp; IoT Awareness</span><span class="tag">Problem Solving</span></div>
+      </div>
+      <div class="card">
+        <div class="icon">🌱</div>
+        <h3>Growth Mindset</h3>
+        <p>I don't quit when it gets hard. I keep learning and keep improving.</p>
+        <div class="tags"><span class="tag">Resilience</span><span class="tag">Fast Learner</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="block" id="projects">
+  <div class="container">
+    <div class="divider"></div>
+    <h2 class="title">My <span>Projects</span></h2>
+    <p class="sub">// things I've built</p>
+    <div class="grid reveal">
+      <div class="card">
+        <div class="icon">🌐</div>
+        <h3>Personal Portfolio Website</h3>
+        <p class="meta">HTML • CSS • JavaScript</p>
+        <p>This very website. A responsive, deployed portfolio that presents my background, education, and organizations in one place.</p>
+        <div class="tags"><span class="tag">Responsive</span><span class="tag">GitHub Pages</span></div>
+        <p style="margin-top:16px"><a href="https://github.com/ayrismii" target="_blank" rel="noopener" style="color:var(--red-glow)">View on GitHub →</a></p>
+      </div>
+      <!-- ADD MORE PROJECTS: copy the whole <div class="card"> block above, paste it here, and change the text. -->
+    </div>
+    <p class="sub" style="margin-top:36px;margin-bottom:0">More projects coming soon. Check my <a href="https://github.com/ayrismii" target="_blank" rel="noopener" style="color:var(--red-glow)">GitHub</a>.</p>
+  </div>
+</section>
+
+<!-- CERTIFICATES -->
+<section class="block alt" id="certificates">
+  <div class="container">
+    <div class="divider"></div>
+    <h2 class="title">Certificates &amp; <span>Trainings</span></h2>
+    <p class="sub">// always learning outside the classroom</p>
+    <div class="grid reveal">
+      <div class="card cert">
+        <a class="thumb" href="cert-web-development.jpg" target="_blank" rel="noopener"><img src="cert-web-development.jpg" alt="Certificate: Next Generation Web Development Tools and Technologies" loading="lazy"></a>
+        <div class="body">
+          <h3>🌐 Next Generation Web Development Tools and Technologies</h3>
+          <p class="meta">September 11, 2026 &bull; 1-hr Webinar</p>
+          <p class="org">Ethel Programming Computer Programming Services</p>
+          <p>Certificate of Participation on modern tools and technologies used in web development.</p>
+          <a class="view" href="cert-web-development.jpg" target="_blank" rel="noopener">View certificate &rarr;</a>
+        </div>
+      </div>
+      <div class="card cert">
+        <a class="thumb" href="cert-network-security.jpg" target="_blank" rel="noopener"><img src="cert-network-security.jpg" alt="Certificate: Network Security 101: Threats, Protection and Best Practices" loading="lazy"></a>
+        <div class="body">
+          <h3>🔒 Network Security 101: Threats, Protection and Best Practices</h3>
+          <p class="meta">September 11, 2026 &bull; 1-hr Webinar</p>
+          <p class="org">Ethel Programming Computer Programming Services</p>
+          <p>Certificate of Participation on common network threats, protection methods, and security best practices.</p>
+          <a class="view" href="cert-network-security.jpg" target="_blank" rel="noopener">View certificate &rarr;</a>
+        </div>
+      </div>
+      <div class="card cert">
+        <a class="thumb" href="cert-ai-iot.jpg" target="_blank" rel="noopener"><img src="cert-ai-iot.jpg" alt="Certificate: Next-Generation Technology: Exploring AI, IoT, and Emerging Innovations" loading="lazy"></a>
+        <div class="body">
+          <h3>🤖 Next-Generation Technology: Exploring AI, IoT, and Emerging Innovations</h3>
+          <p class="meta">November 10, 2026 &bull; 1-hr Webinar</p>
+          <p class="org">Ethel Programming Computer Programming Services</p>
+          <p>Certificate of Participation on artificial intelligence, the Internet of Things, and emerging technologies.</p>
+          <a class="view" href="cert-ai-iot.jpg" target="_blank" rel="noopener">View certificate &rarr;</a>
+        </div>
+      </div>
+      <div class="card cert">
+        <a class="thumb" href="cert-it101-workplace.jpg" target="_blank" rel="noopener"><img src="cert-it101-workplace.jpg" alt="Certificate: Information Technology 101: The Importance of IT in the Modern Workplace" loading="lazy"></a>
+        <div class="body">
+          <h3>💼 Information Technology 101: The Importance of IT in the Modern Workplace</h3>
+          <p class="meta">November 10, 2026 &bull; 2 Hours</p>
+          <p class="org">ScaleUp Training and Development &amp; Knights of Online Marketers</p>
+          <p>Certificate of Participation (Serial No. 2026-1110-SUTD-IT101) on how IT supports the modern workplace.</p>
+          <a class="view" href="cert-it101-workplace.jpg" target="_blank" rel="noopener">View certificate &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORGANIZATIONS -->
+<section class="block" id="organizations">
+  <div class="container">
+    <div class="divider"></div>
+    <h2 class="title">Organizations &amp; <span>Activities</span></h2>
+    <p class="sub">// beyond the classroom</p>
+    <div class="grid reveal">
+      <div class="card">
+        <div class="icon">🎧</div>
+        <h3>Sound Space Club</h3>
+        <p class="meta">Member • Northern Bukidnon State College</p>
+        <p>A school organization centered on music and sound, where I learn and collaborate with fellow music lovers.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🎤</div>
+        <h3>NBSC Singers</h3>
+        <p class="meta">Member • Northern Bukidnon State College</p>
+        <p>The college's singing group, performing at school events and representing NBSC through music.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="block alt" id="contact">
+  <div class="container">
+    <div class="divider"></div>
+    <h2 class="title">Get In <span>Touch</span></h2>
+    <p class="sub">// let's float together</p>
+    <div class="contact-wrap reveal">
+      <div class="contact-list">
+        <a href="mailto:20231434@nbsc.edu.ph"><span class="i">✉️</span><div><b>Email</b><small>20231434@nbsc.edu.ph</small></div></a>
+        <a href="https://github.com/ayrismii" target="_blank" rel="noopener"><span class="i">🐙</span><div><b>GitHub</b><small>github.com/ayrismii</small></div></a>
+        <a href="#" id="linkedinLink" target="_blank" rel="noopener" style="display:none"><span class="i">💼</span><div><b>LinkedIn</b><small id="linkedinText"></small></div></a>
+      </div>
+      <form id="contactForm">
+        <input type="text" id="fname" placeholder="Your name" required>
+        <input type="email" id="femail" placeholder="Your email" required>
+        <textarea id="fmsg" placeholder="Your message" required></textarea>
+        <button type="submit" class="btn fill">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; <span id="year"></span> <b>Irish Mae L. Sigongan</b>. All rights reserved.</p>
+  <p>BSIT &bull; Northern Bukidnon State College</p>
+</footer>
+
+<script>
+/* ====== EDIT THIS WHEN YOUR LINKEDIN IS PUBLIC ======
+   Paste your LinkedIn link between the quotes, e.g.
+   const LINKEDIN = "https://www.linkedin.com/in/irish-mae-sigongan";
+   The LinkedIn button will then appear automatically. */
+const LINKEDIN = "";
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+if (LINKEDIN) {
+  const l = document.getElementById('linkedinLink');
+  l.href = LINKEDIN;
+  l.style.display = 'flex';
+  document.getElementById('linkedinText').textContent = LINKEDIN.replace('https://','').replace('www.','');
+}
+
+/* mobile menu */
+const links = document.getElementById('links');
+document.getElementById('burger').addEventListener('click', () => links.classList.toggle('open'));
+links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+/* floating balloons (original simple balloon shapes) */
+const wrap = document.getElementById('balloons');
+const colors = ['#d4001a','#a30014','#ff2a3d','#7a000f'];
+for (let i = 0; i < 9; i++) {
+  const b = document.createElement('div');
+  b.className = 'balloon';
+  const w = 36 + Math.random() * 34;
+  const c = colors[i % colors.length];
+  b.style.cssText = `left:${Math.random()*95}%;width:${w}px;animation-duration:${14 + Math.random()*16}s;animation-delay:${-Math.random()*20}s`;
+  b.innerHTML = `<svg viewBox="0 0 60 110"><ellipse cx="30" cy="34" rx="26" ry="32" fill="${c}"/><ellipse cx="21" cy="22" rx="6" ry="10" fill="rgba(255,255,255,.22)"/><path d="M30 66 L24 74 L36 74 Z" fill="${c}"/><path d="M30 74 Q22 88 30 100 Q36 108 30 110" stroke="#cfc8bb" stroke-width="1.3" fill="none"/></svg>`;
+  wrap.appendChild(b);
+}
+
+/* reveal on scroll */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); }), {threshold:.15});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* contact form opens the visitor's email app */
+document.getElementById('contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const n = encodeURIComponent(document.getElementById('fname').value);
+  const em = document.getElementById('femail').value;
+  const m = encodeURIComponent(document.getElementById('fmsg').value + '\n\nFrom: ' + em);
+  window.location.href = `mailto:20231434@nbsc.edu.ph?subject=Portfolio message from ${n}&body=${m}`;
+});
+</script>
+</body>
+</html>
